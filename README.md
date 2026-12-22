@@ -43,9 +43,9 @@ The Worker leaves `/robots.txt` on your real site, forwards `ClaudeBot`,
 the tarpit response on your own URL, and passes every other visitor through to
 your site. Cloudflare's free plan can run it.
 
-To see the global statistics, create an account at
-<https://misanthropic-host-175b26.dockhold.app/signup>, log in, and open
-<https://misanthropic-host-175b26.dockhold.app/portal>.
+To see the global statistics, open
+<https://misanthropic-host-175b26.dockhold.app/portal>. Anyone can view it,
+with no signup and no login.
 
 Two modes:
 
