@@ -16,6 +16,13 @@ it. See [TRADEMARKS.md](TRADEMARKS.md) and [LICENSE](LICENSE).
 To host the tarpit on a VPS and let other sites reverse-proxy crawler traffic
 to it, use [`vps/`](vps/README.md).
 
+## Free hosted option (coming later)
+
+A free hosted version is planned. Instead of running the tarpit on your own
+server, you will be able to point your site's Cloudflare at that hosted
+website. Matching crawler traffic is then handled on the host's server, so it
+does not use up your own server's resources. This is not available yet.
+
 Two modes:
 
 - **`deny`** (default, v0.1 behavior): matching requests get an empty `403 Forbidden`
