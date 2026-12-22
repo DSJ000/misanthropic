@@ -16,12 +16,36 @@ it. See [TRADEMARKS.md](TRADEMARKS.md) and [LICENSE](LICENSE).
 To host the tarpit on a VPS and let other sites reverse-proxy crawler traffic
 to it, use [`vps/`](vps/README.md).
 
-## Free hosted option (coming later)
+## Free hosted option
 
-A free hosted version is planned. Instead of running the tarpit on your own
-server, you will be able to point your site's Cloudflare at that hosted
-website. Matching crawler traffic is then handled on the host's server, so it
-does not use up your own server's resources. This is not available yet.
+A free hosted tarpit is live at <https://misanthropic-host-175b26.dockhold.app>.
+Instead of running the tarpit on your own server, you can point your site's
+Cloudflare at it. Matching crawler traffic is then handled on the hosted
+server, so it does not use up your own server's resources. Your visitors keep
+seeing your own site at your own URL.
+
+To use it from your own site:
+
+1. In the Cloudflare dashboard, open **Workers & Pages** and create a Worker.
+2. Replace its code with [`vps/cloudflare-worker.js`](vps/cloudflare-worker.js)
+   from [DSJ000/misanthropic-host](https://github.com/DSJ000/misanthropic-host).
+3. Add a Worker variable `TARPIT_ORIGIN` =
+   `https://misanthropic-host-175b26.dockhold.app`. Do not set `PROXY_SECRET`:
+   the hosted server does not require it.
+4. Deploy the Worker, then add a route for your site, such as
+   `example.com/*`, under the Worker's triggers. Your site's DNS must be
+   proxied through Cloudflare (orange cloud).
+5. Check it: a normal browser visit still shows your site, and
+   `curl -i -A ClaudeBot https://example.com/` returns the tarpit gate page.
+
+The Worker leaves `/robots.txt` on your real site, forwards `ClaudeBot`,
+`Claude-User`, and `Claude-SearchBot` requests to the hosted server, returns
+the tarpit response on your own URL, and passes every other visitor through to
+your site. Cloudflare's free plan can run it.
+
+To see the global statistics, create an account at
+<https://misanthropic-host-175b26.dockhold.app/signup>, log in, and open
+<https://misanthropic-host-175b26.dockhold.app/portal>.
 
 Two modes:
 
